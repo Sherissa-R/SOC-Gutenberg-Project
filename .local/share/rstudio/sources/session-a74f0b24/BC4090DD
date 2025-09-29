@@ -5,7 +5,7 @@
     "type": "r_markdown",
     "hash": "2233221868",
     "contents": "",
-    "dirty": true,
+    "dirty": false,
     "created": 1759185356139.0,
     "source_on_save": false,
     "relative_order": 2,
@@ -18,11 +18,11 @@
         "last_setup_crc32": "a74f0b24bb338d19"
     },
     "folds": "",
-    "lastKnownWriteTime": 1758052785,
+    "lastKnownWriteTime": 1759187045,
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1759186044463,
+    "last_content_update": 1759187045095,
     "read_only": false,
     "read_only_alternatives": []
 }

@@ -122,3 +122,20 @@
 2025-09-29T23:01:39.444034Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
 2025-09-29T23:01:59.444032Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
 2025-09-29T23:02:19.444018Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:02:39.444038Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:02:59.444046Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:03:19.444058Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:03:39.444043Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:03:59.444075Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:04:19.444052Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:04:39.444060Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:04:59.444045Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:05:19.444024Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:05:39.444116Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:05:59.444020Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:06:19.444052Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:06:39.444040Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:06:59.444020Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:07:19.444041Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file
+2025-09-29T23:07:28.513939Z [rsession-sherissa.reid33] WARNING Private command disabled, unsupported $HISTCONTROL: [ignoredups]; LOGGED FROM: bool rstudio::core::terminal::PrivateCommand::output(const string&) src/cpp/core/terminal/PrivateCommand.cpp:265
+2025-09-29T23:07:39.444044Z [rsession-sherissa.reid33] DEBUG (PID 2546414): Bumping write time: /home/sherissa.reid33/.local/share/rstudio/sources/session-a74f0b24/lock_file

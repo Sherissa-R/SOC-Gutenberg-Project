@@ -1,0 +1,19 @@
+bash: /home/sherissa.reid33/.local/bin:/home/sherissa.reid33/bin:/opt/python/3.13.2/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/usr/lib/rstudio-server/bin/quarto/bin:/usr/lib/rstudio-server/bin/postback:/usr/bin:/opt/python/3.13.2/bin: No such file or directory
+]0;~[?2004h[sherissa.reid33@rstudiop ~]$ f[Kgit remote add [7mhttps://github.com/Sherissa-R/SOC-Gutenberg-Project.git[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Chttps://github.com/Sherissa-R/SOC-Gutenberg-Project.git
+[?2004lusage: git remote add [<options>] <name> <url>
+
+    -f, --[no-]fetch      fetch the remote branches
+    --[no-]tags           import all tags and associated objects when fetching
+                          or do not fetch any tag at all (--no-tags)
+    -t, --[no-]track <branch>
+                          branch(es) to track
+    -m, --[no-]master <branch>
+                          master branch
+    --[no-]mirror[=(push|fetch)]
+                          set up remote as a mirror to push to or fetch from
+
+]0;~[?2004h[sherissa.reid33@rstudiop ~]$ [7mgit add .[27m
+[7mgit commit -m "Initial commit"[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit add .
+git commit -m "Initial commit"
+[A
