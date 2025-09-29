@@ -1,0 +1,83 @@
+<!DOCTYPE html><html><head><title>R: Diverging colour gradient (continuous).</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>pal_div_gradient {scales}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Diverging colour gradient (continuous).</h2>
+
+<h3>Description</h3>
+
+<p>Diverging colour gradient (continuous).
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>pal_div_gradient(
+  low = "#2B6788",
+  mid = "#CBCBCB",
+  high = "#90503F",
+  space = "Lab"
+)
+
+div_gradient_pal(
+  low = "#2B6788",
+  mid = "#CBCBCB",
+  high = "#90503F",
+  space = "Lab"
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="low">low</code></td>
+<td>
+<p>colour for low end of gradient.</p>
+</td></tr>
+<tr><td><code id="mid">mid</code></td>
+<td>
+<p>colour for mid point</p>
+</td></tr>
+<tr><td><code id="high">high</code></td>
+<td>
+<p>colour for high end of gradient.</p>
+</td></tr>
+<tr><td><code id="space">space</code></td>
+<td>
+<p>colour space in which to calculate gradient. Must be &quot;Lab&quot; -
+other values are deprecated.</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>x &lt;- seq(-1, 1, length.out = 100)
+r &lt;- sqrt(outer(x^2, x^2, "+"))
+image(r, col = pal_div_gradient()(seq(0, 1, length.out = 12)))
+image(r, col = pal_div_gradient()(seq(0, 1, length.out = 30)))
+image(r, col = pal_div_gradient()(seq(0, 1, length.out = 100)))
+
+pal &lt;- pal_div_gradient(low = "#2E6A70")
+image(r, col = pal(seq(0, 1, length.out = 100)))
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>scales</em> version 1.4.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

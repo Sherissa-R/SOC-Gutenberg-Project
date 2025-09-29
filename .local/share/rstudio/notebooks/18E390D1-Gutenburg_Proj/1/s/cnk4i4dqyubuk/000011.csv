@@ -1,0 +1,3 @@
+"0","book_words <- book_crude %>%"
+"0","  mutate(LineNumber = row_number())%>%"
+"0","  unnest_tokens(word, text)"

@@ -1,0 +1,124 @@
+<!DOCTYPE html><html><head><title>R: Gutenberg metadata about each work</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>gutenberg_metadata {gutenbergr}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Gutenberg metadata about each work</h2>
+
+<h3>Description</h3>
+
+<p>Selected fields of metadata about each of the Project Gutenberg works.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>gutenberg_metadata
+</code></pre>
+
+
+<h3>Format</h3>
+
+<p>A <code><a href="../../tibble/help/tibble.html">tibble::tibble()</a></code> with one row for each work in Project
+Gutenberg and the following columns:
+</p>
+
+<dl>
+<dt>gutenberg_id</dt><dd><p>Numeric ID, used to retrieve works from
+Project Gutenberg</p>
+</dd>
+<dt>title</dt><dd><p>Title</p>
+</dd>
+<dt>author</dt><dd><p>Author, if a single one given. Given as last name
+first (e.g. &quot;Doyle, Arthur Conan&quot;)</p>
+</dd>
+<dt>author_id</dt><dd><p>Project Gutenberg author ID</p>
+</dd>
+<dt>language</dt><dd><p>Language ISO 639 code, separated by / if multiple. Two
+letter code if one exists, otherwise three letter. See
+<a href="https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes">https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes</a></p>
+</dd>
+<dt>gutenberg_bookshelf</dt><dd><p>Which collection or collections this
+is found in, separated by / if multiple</p>
+</dd>
+<dt>rights</dt><dd><p>Generally one of three options: &quot;Public domain in the USA.&quot;
+(the most common by far), &quot;Copyrighted. Read the copyright notice inside
+this book for details.&quot;, or &quot;None&quot;</p>
+</dd>
+<dt>has_text</dt><dd><p>Whether there is a file containing digits followed by
+<code>.txt</code> in Project Gutenberg for this record (as opposed to, for
+example, audiobooks). If not, cannot be retrieved with
+<code><a href="../../gutenbergr/help/gutenberg_download.html">gutenberg_download()</a></code></p>
+</dd>
+</dl>
+
+
+
+<h3>Details</h3>
+
+<p>To find the date on which this metadata was last updated, run
+<code>attr(gutenberg_metadata, "date_updated")</code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><a href="../../gutenbergr/help/gutenberg_works.html">gutenberg_works</a>, <a href="../../gutenbergr/help/gutenberg_authors.html">gutenberg_authors</a>,
+<a href="../../gutenbergr/help/gutenberg_subjects.html">gutenberg_subjects</a>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+
+library(dplyr)
+library(stringr)
+
+gutenberg_metadata
+
+gutenberg_metadata |&gt;
+  count(author, sort = TRUE)
+
+# look for Shakespeare, excluding collections (containing "Works") and
+# translations
+shakespeare_metadata &lt;- gutenberg_metadata |&gt;
+  filter(
+    author == "Shakespeare, William",
+    language == "en",
+    !str_detect(title, "Works"),
+    has_text,
+    !str_detect(rights, "Copyright")
+  ) |&gt;
+  distinct(title)
+
+# note that the gutenberg_works() function filters for English
+# non-copyrighted works and does de-duplication by default:
+
+shakespeare_metadata2 &lt;- gutenberg_works(
+  author == "Shakespeare, William",
+  !str_detect(title, "Works")
+)
+
+# date last updated
+attr(gutenberg_metadata, "date_updated")
+
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>gutenbergr</em> version 0.3.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html><html><head><title>R: Discrete colour scales</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>scale_colour_discrete {ggplot2}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Discrete colour scales</h2>
+
+<h3>Description</h3>
+
+<p>The default discrete colour scale.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>scale_colour_discrete(
+  ...,
+  palette = NULL,
+  aesthetics = "colour",
+  na.value = "grey50",
+  type = getOption("ggplot2.discrete.colour")
+)
+
+scale_fill_discrete(
+  ...,
+  palette = NULL,
+  aesthetics = "fill",
+  na.value = "grey50",
+  type = getOption("ggplot2.discrete.fill")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Additional parameters passed on to the scale type,</p>
+</td></tr>
+<tr><td><code id="palette">palette</code></td>
+<td>
+<p>One of the following:
+</p>
+
+<ul>
+<li> <p><code>NULL</code> for the default palette stored in the theme.
+</p>
+</li>
+<li><p> a character vector of colours.
+</p>
+</li>
+<li><p> a single string naming a palette.
+</p>
+</li>
+<li><p> a palette function that when called with a single integer argument (the
+number of levels in the scale) returns the values that they should take.
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code id="aesthetics">aesthetics</code></td>
+<td>
+<p>The names of the aesthetics that this scale works with.</p>
+</td></tr>
+<tr><td><code id="na.value">na.value</code></td>
+<td>
+<p>If <code>na.translate = TRUE</code>, what aesthetic value should the
+missing values be displayed as? Does not apply to position scales
+where <code>NA</code> is always placed at the far right.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded"><img src="../help/figures/lifecycle-superseded.svg" alt='[Superseded]' /></a> The preferred mechanism for
+setting the default palette is by using the theme. For example:
+<code>theme(palette.colour.discrete = "Okabe-Ito")</code>. One of the following:
+</p>
+
+<ul>
+<li><p> A character vector of color codes. The codes are used for a 'manual' color
+scale as long as the number of codes exceeds the number of data levels
+(if there are more levels than codes, <code><a href="../../ggplot2/help/scale_colour_hue.html">scale_colour_hue()</a></code>/<code><a href="../../ggplot2/help/scale_fill_hue.html">scale_fill_hue()</a></code>
+are used to construct the default scale). If this is a named vector, then the color values
+will be matched to levels based on the names of the vectors. Data values that
+don't match will be set as <code>na.value</code>.
+</p>
+</li>
+<li><p> A list of character vectors of color codes. The minimum length vector that exceeds the
+number of data levels is chosen for the color scaling. This is useful if you
+want to change the color palette based on the number of levels.
+</p>
+</li>
+<li><p> A function that returns a discrete colour/fill scale (e.g., <code><a href="../../ggplot2/help/scale_fill_hue.html">scale_fill_hue()</a></code>,
+<code><a href="../../ggplot2/help/scale_fill_brewer.html">scale_fill_brewer()</a></code>, etc).
+</p>
+</li></ul>
+</td></tr>
+</table>
+
+
+<h3>See Also</h3>
+
+<p>The <a href="https://ggplot2-book.org/scales-colour#sec-colour-discrete">discrete colour scales section</a> of the online ggplot2 book.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># A standard plot
+p &lt;- ggplot(mpg, aes(displ, hwy, colour = class)) +
+  geom_point()
+
+# You can use the scale to give a palette directly
+p + scale_colour_discrete(palette = scales::pal_brewer(palette = "Dark2"))
+
+# The default colours are encoded into the theme
+p + theme(palette.colour.discrete = scales::pal_grey())
+
+# You can globally set default colour palette via the theme
+old &lt;- update_theme(palette.colour.discrete = scales::pal_viridis())
+
+# Plot now shows new global default
+p
+
+# Restoring the previous theme
+theme_set(old)
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>ggplot2</em> version 4.0.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

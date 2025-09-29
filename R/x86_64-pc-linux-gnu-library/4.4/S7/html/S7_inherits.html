@@ -1,0 +1,100 @@
+<!DOCTYPE html><html><head><title>R: Does this object inherit from an S7 class?</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>S7_inherits {S7}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Does this object inherit from an S7 class?</h2>
+
+<h3>Description</h3>
+
+
+<ul>
+<li> <p><code>S7_inherits()</code> returns <code>TRUE</code> or <code>FALSE</code>.
+</p>
+</li>
+<li> <p><code>check_is_S7()</code> throws an error if <code>x</code> isn't the specified <code>class</code>.
+</p>
+</li></ul>
+
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>S7_inherits(x, class = NULL)
+
+check_is_S7(x, class = NULL, arg = deparse(substitute(x)))
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="x">x</code></td>
+<td>
+<p>An object</p>
+</td></tr>
+<tr><td><code id="class">class</code></td>
+<td>
+<p>An S7 class or <code>NULL</code>. If <code>NULL</code>, tests whether <code>x</code> is an
+S7 object without testing for a specific class.</p>
+</td></tr>
+<tr><td><code id="arg">arg</code></td>
+<td>
+<p>Argument name used in error message.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+
+<ul>
+<li> <p><code>S7_inherits()</code> returns a single <code>TRUE</code> or <code>FALSE</code>.
+</p>
+</li>
+<li> <p><code>check_is_S7()</code> returns nothing; it's called for its side-effects.
+</p>
+</li></ul>
+
+
+
+<h3>Note</h3>
+
+<p>Starting with <span class="rlang"><b>R</b></span> 4.3.0, <code>base::inherits()</code> can accept an S7 class as
+the second argument, supporting usage like <code>inherits(x, Foo)</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>Foo1 &lt;- new_class("Foo1")
+Foo2 &lt;- new_class("Foo2")
+
+S7_inherits(Foo1(), Foo1)
+check_is_S7(Foo1())
+check_is_S7(Foo1(), Foo1)
+
+S7_inherits(Foo1(), Foo2)
+try(check_is_S7(Foo1(), Foo2))
+
+if (getRversion() &gt;= "4.3.0")
+  inherits(Foo1(), Foo1)
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>S7</em> version 0.2.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

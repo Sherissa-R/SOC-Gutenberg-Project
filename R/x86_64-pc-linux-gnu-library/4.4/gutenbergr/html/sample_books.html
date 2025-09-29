@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><title>R: Sample Book Downloads</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>sample_books {gutenbergr}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Sample Book Downloads</h2>
+
+<h3>Description</h3>
+
+<p>A tibble of book text for two sample books, generated using
+<code><a href="../../gutenbergr/help/gutenberg_download.html">gutenberg_download()</a></code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>sample_books
+</code></pre>
+
+
+<h3>Format</h3>
+
+<p>A tbl_df (from <code><a href="../../tibble/help/tibble.html">tibble::tibble()</a></code>) with one row for each
+line of text from each book, with columns:
+</p>
+
+<dl>
+<dt>gutenberg_id</dt><dd><p>Unique identifier for the work that can
+be used to join with the <a href="../../gutenbergr/help/gutenberg_metadata.html">gutenberg_metadata</a> dataset.</p>
+</dd>
+<dt>text</dt><dd><p>A character vector of lines of text.</p>
+</dd>
+<dt>title</dt><dd><p>The title of this work.</p>
+</dd>
+<dt>author</dt><dd><p>The author of this work.</p>
+</dd>
+</dl>
+
+
+
+<h3>Details</h3>
+
+<p>This code was used to download the books:
+<code>gutenberg_download(c(109, 105), meta_fields = c("title", "author"))</code>
+</p>
+
+<hr /><div style="text-align: center;">[Package <em>gutenbergr</em> version 0.3.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

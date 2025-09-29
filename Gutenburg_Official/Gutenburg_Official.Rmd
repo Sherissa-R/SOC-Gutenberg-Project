@@ -1,0 +1,104 @@
+---
+title: "Word Frequency Analysis of Two of Shakespeare's Most Popular Plays: Romeo & Juliet and Hamlet"
+author: "Sherissa Reid"
+affiliation: "Department of Data Science, Herbert Lehman College"
+date: "`r Sys.Date()`"
+output: 
+  posterdown::posterdown_html:
+    self_contained: true
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+
+```
+
+# Introduction
+
+This poster explores the most frequently used words in William Shakespeare’s plays Romeo and Juliet and Hamlet.
+By examining word frequencies, we can uncover thematic emphases, character prominence, and stylistic tendencies in Shakespeare’s writing.
+
+## Objectives
+
+This study aims to analyze the most frequently used words in Shakespeare’s Romeo and Juliet and Hamlet in order to identify thematic patterns and demonstrate how computational text analysis can provide new insights into classic literature.
+
+# Methods
+
+-RStudio
+
+-Texts of Romeo and Juliet and Hamlet were processed.
+
+-Common words and character names were extracted and counted.
+
+-Visualizations include word clouds and a bar chart of top terms.
+
+# Results
+
+Image 1.1
+
+```{r fig.align='center', out.width='70%'}
+knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Romeo_Juliet_Wordcloud.png")
+```
+
+Image 1.1 Explanation:
+
+The above image is a word cloud depicting  the top 50 words used in the book Romeo & Juliet.
+
+
+Image 1.2
+
+```{r fig.align='center', out.width='70%'}
+knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Romeo_Juliet_Plot.png")
+```
+
+Image 1.2 Explanation:
+
+The above image is a bar graph depicting the top 10 words used in Romeo & Juliet, as well as the count of each word.
+
+
+Image 2.1
+```{r fig.align='center', out.width='70%'}
+knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Hamlet_Wordcloud.png")
+```
+
+
+Image 2.1 Explanation:
+
+The above image is a word cloud of the top 50 words in Hamlet.
+
+
+Image 2.2
+
+```{r fig.align='center', out.width='70%'}
+knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Hamlet_Plot.png")
+```
+
+
+Image 2.2 Explanation:
+
+The above image is a bar graph depicting the top 10 words in Hamlet, as well as the count of each word.
+
+# Analysis
+
+In Romeo and Juliet, Romeo, Juliet, and thou dominate, underscoring the focus on love, personal relationships, and early modern English address.
+
+In Hamlet, Hamlet, lord, king, and polonius are central, reflecting political intrigue, hierarchy, and existential concerns.
+
+Thematically, Romeo and Juliet emphasize passion and intimacy, while Hamlet highlights power, mortality, and philosophy.One can assume that the contrast of the words in both works is a direct result of their contents and the themes Shakespeare wanted to highlight.
+
+# Conclusion
+
+This analysis demonstrates how quantitative methods like word frequency analysis can illuminate Shakespeare’s thematic emphases.
+Future work may expand to other plays, or compare Shakespeare’s style with contemporary playwrights.
+This analysis illustrates how computational text analysis can complement traditional literary study.
+Future directions include extending analysis to other plays or comparing Shakespeare’s language with his contemporaries.
+
+
+# References
+
+Shakespeare, William. Hamlet. Edited by G. R. Hibbard, Oxford UP, 2008.
+
+Shakespeare, William. Romeo and Juliet. Edited by Barbara A. Mowat and Paul Werstine, Simon & Schuster Paperbacks, 2009.
+
+Project Gutenberg. www.gutenberg.org.

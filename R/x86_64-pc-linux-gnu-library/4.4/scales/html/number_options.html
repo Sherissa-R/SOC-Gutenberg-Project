@@ -1,0 +1,140 @@
+<!DOCTYPE html><html><head><title>R: Number options</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>number_options {scales}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Number options</h2>
+
+<h3>Description</h3>
+
+<p>Control the settings for formatting numbers globally.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>number_options(
+  decimal.mark = ".",
+  big.mark = " ",
+  style_positive = c("none", "plus", "space"),
+  style_negative = c("hyphen", "minus", "parens"),
+  currency.prefix = "$",
+  currency.suffix = "",
+  currency.decimal.mark = decimal.mark,
+  currency.big.mark = setdiff(c(".", ","), currency.decimal.mark)[1],
+  ordinal.rules = ordinal_english()
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="decimal.mark">decimal.mark</code></td>
+<td>
+<p>The character to be used to indicate the numeric
+decimal point.  The default (<code>NULL</code>) retrieves the setting from the
+<a href="../../scales/help/number_options.html">number options</a>.</p>
+</td></tr>
+<tr><td><code id="big.mark">big.mark</code></td>
+<td>
+<p>Character used between every 3 digits to separate thousands.
+The default (<code>NULL</code>) retrieves the setting from the
+<a href="../../scales/help/number_options.html">number options</a>.</p>
+</td></tr>
+<tr><td><code id="style_positive">style_positive</code></td>
+<td>
+<p>A string that determines the style of positive numbers:
+</p>
+
+<ul>
+<li> <p><code>"none"</code> (the default): no change, e.g. <code>1</code>.
+</p>
+</li>
+<li> <p><code>"plus"</code>: preceded by <code>+</code>, e.g. <code>+1</code>.
+</p>
+</li>
+<li> <p><code>"space"</code>: preceded by a Unicode &quot;figure space&quot;, i.e., a space equally
+as wide as a number or <code>+</code>. Compared to <code>"none"</code>, adding a figure space
+can ensure numbers remain properly aligned when they are left- or
+right-justified.
+</p>
+</li></ul>
+
+<p>The default (<code>NULL</code>) retrieves the setting from the
+<a href="../../scales/help/number_options.html">number options</a>.</p>
+</td></tr>
+<tr><td><code id="style_negative">style_negative</code></td>
+<td>
+<p>A string that determines the style of negative numbers:
+</p>
+
+<ul>
+<li> <p><code>"hyphen"</code> (the default): preceded by a standard hyphen <code>-</code>, e.g. <code>-1</code>.
+</p>
+</li>
+<li> <p><code>"minus"</code>, uses a proper Unicode minus symbol. This is a typographical
+nicety that ensures <code>-</code> aligns with the horizontal bar of the
+the horizontal bar of <code>+</code>.
+</p>
+</li>
+<li> <p><code>"parens"</code>, wrapped in parentheses, e.g. <code>(1)</code>.
+</p>
+</li></ul>
+
+<p>The default (<code>NULL</code>) retrieves the setting from the
+<a href="../../scales/help/number_options.html">number options</a>.</p>
+</td></tr>
+<tr><td><code id="currency.prefix">currency.prefix</code>, <code id="currency.suffix">currency.suffix</code>, <code id="currency.decimal.mark">currency.decimal.mark</code>, <code id="currency.big.mark">currency.big.mark</code></td>
+<td>
+<p>Settings for <code><a href="../../scales/help/label_currency.html">label_currency()</a></code> passed on without the <code>currency.</code>-prefix.</p>
+</td></tr>
+<tr><td><code id="ordinal.rules">ordinal.rules</code></td>
+<td>
+<p>Setting for <code><a href="../../scales/help/label_ordinal.html">label_ordinal()</a></code> passed on without the
+<code>ordinal.</code>-prefix.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>The old options invisibly
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Default number formatting
+x &lt;- c(0.1, 1, 1000)
+label_number()(x)
+
+# Now again with new options set
+number_options(style_positive = "plus", decimal.mark = ",")
+label_number()(x)
+
+# The options are the argument names with a 'scales.'-prefix
+options("scales.style_positive")
+
+# Resetting the options to their defaults
+number_options()
+label_number()(x)
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>scales</em> version 1.4.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

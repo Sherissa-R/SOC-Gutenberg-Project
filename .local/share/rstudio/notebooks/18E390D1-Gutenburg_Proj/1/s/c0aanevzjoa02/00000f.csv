@@ -1,0 +1,2 @@
+"0","word_count_ham <- hamlet_words_clean %>%"
+"0","  count(word)"

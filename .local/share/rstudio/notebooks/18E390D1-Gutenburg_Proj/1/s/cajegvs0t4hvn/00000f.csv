@@ -1,0 +1,4 @@
+"0","hamlet_words_clean %>%"
+"0","  count(word) %>%"
+"0","  top_n(10)"
+"2","Selecting by n"

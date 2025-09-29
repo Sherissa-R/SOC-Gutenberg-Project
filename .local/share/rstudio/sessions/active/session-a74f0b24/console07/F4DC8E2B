@@ -1,0 +1,29 @@
+bash: /home/sherissa.reid33/.local/bin:/home/sherissa.reid33/bin:/opt/python/3.13.2/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/usr/lib/rstudio-server/bin/quarto/bin:/usr/lib/rstudio-server/bin/postback:/usr/bin:/opt/python/3.13.2/bin: No such file or directory
+]0;~[?2004h[sherissa.reid33@rstudiop ~]$ [7mgit init[27mgit init
+[?2004l[33mhint: Using 'master' as the name for the initial branch. This default branch name[m
+[33mhint: is subject to change. To configure the initial branch name to use in all[m
+[33mhint: of your new repositories, which will suppress this warning, call:[m
+[33mhint:[m
+[33mhint: 	git config --global init.defaultBranch <name>[m
+[33mhint:[m
+[33mhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and[m
+[33mhint: 'development'. The just-created branch can be renamed via this command:[m
+[33mhint:[m
+[33mhint: 	git branch -m <name>[m
+Initialized empty Git repository in /home/sherissa.reid33/.git/
+]0;~[?2004h[sherissa.reid33@rstudiop ~]$ gitadd.
+[?2004lbash: gitadd.: command not found...
+]0;~[?2004h[sherissa.reid33@rstudiop ~]$ git add.
+[?2004lgit: 'add.' is not a git command. See 'git --help'.
+
+The most similar command is
+	add
+]0;~[?2004h[sherissa.reid33@rstudiop ~]$ 
+[?2004l]0;~[?2004h[sherissa.reid33@rstudiop ~]$ [7mgit init[27m
+[7mgit add .[27m
+[7mgit commit -m "First commit"[27m
+[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit init
+git add .
+git commit -m "First commit"
+[A
+[?2004lReinitialized existing Git repository in /home/sherissa.reid33/.git/

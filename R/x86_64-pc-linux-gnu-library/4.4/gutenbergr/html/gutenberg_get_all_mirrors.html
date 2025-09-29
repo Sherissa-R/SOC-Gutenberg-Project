@@ -1,0 +1,69 @@
+<!DOCTYPE html><html><head><title>R: Get all mirror data from Project Gutenberg</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>gutenberg_get_all_mirrors {gutenbergr}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Get all mirror data from Project Gutenberg</h2>
+
+<h3>Description</h3>
+
+<p>Get all mirror data from <a href="https://www.gutenberg.org/MIRRORS.ALL">https://www.gutenberg.org/MIRRORS.ALL</a>. This
+only includes mirrors reported to Project Gutenberg and verified to be
+relatively stable. For more information on mirroring and getting your own
+mirror listed, see <a href="https://www.gutenberg.org/help/mirroring.html">https://www.gutenberg.org/help/mirroring.html</a>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>gutenberg_get_all_mirrors()
+</code></pre>
+
+
+<h3>Value</h3>
+
+<p>A tbl_df of Project Gutenberg mirrors and related data
+</p>
+
+<dl>
+<dt>continent</dt><dd><p>Continent where the mirror is located</p>
+</dd>
+<dt>nation</dt><dd><p>Nation where the mirror is located</p>
+</dd>
+<dt>location</dt><dd><p>Location of the mirror</p>
+</dd>
+<dt>provider</dt><dd><p>Provider of the mirror</p>
+</dd>
+<dt>url</dt><dd><p>URL of the mirror</p>
+</dd>
+<dt>note</dt><dd><p>Special notes</p>
+</dd>
+</dl>
+
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+
+gutenberg_get_all_mirrors()
+
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>gutenbergr</em> version 0.3.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

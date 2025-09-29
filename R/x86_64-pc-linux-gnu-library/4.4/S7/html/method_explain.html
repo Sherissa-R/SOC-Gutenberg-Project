@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><title>R: Explain method dispatch</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>method_explain {S7}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Explain method dispatch</h2>
+
+<h3>Description</h3>
+
+<p><code>method_explain()</code> shows all possible methods that a call to a generic
+might use, which ones exist, and which one will actually be called.
+</p>
+<p>Note that method dispatch uses a string representation of each class in
+the class hierarchy. Each class system uses a slightly different convention
+to avoid ambiguity.
+</p>
+
+<ul>
+<li><p> S7: <code>pkg::class</code> or <code>class</code>
+</p>
+</li>
+<li><p> S4: <code>S4/pkg::class</code> or <code>S4/class</code>
+</p>
+</li>
+<li><p> S3: <code>class</code>
+</p>
+</li></ul>
+
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>method_explain(generic, class = NULL, object = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="generic">generic</code></td>
+<td>
+<p>A generic function, i.e. an <a href="../../S7/help/new_generic.html">S7 generic</a>,
+an <a href="../../S7/help/new_external_generic.html">external generic</a>, an <a href="../../base/html/UseMethod.html">S3 generic</a>,
+or an <a href="../../methods/help/setGeneric.html">S4 generic</a>.</p>
+</td></tr>
+<tr><td><code id="class">class</code>, <code id="object">object</code></td>
+<td>
+<p>Perform introspection either with a <code>class</code>
+(processed with <code><a href="../../S7/help/as_class.html">as_class()</a></code>) or a concrete <code>object</code>. If <code>generic</code> uses
+multiple dispatch then both <code>object</code> and <code>class</code> must be a list of
+classes/objects.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Nothing; this function is called for it's side effects.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>Foo1 &lt;- new_class("Foo1")
+Foo2 &lt;- new_class("Foo2", Foo1)
+
+add &lt;- new_generic("add", c("x", "y"))
+method(add, list(Foo2, Foo1)) &lt;- function(x, y) c(2, 1)
+method(add, list(Foo1, Foo1)) &lt;- function(x, y) c(1, 1)
+
+method_explain(add, list(Foo2, Foo2))
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>S7</em> version 0.2.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

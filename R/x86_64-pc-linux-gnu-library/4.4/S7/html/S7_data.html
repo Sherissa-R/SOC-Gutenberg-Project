@@ -1,0 +1,78 @@
+<!DOCTYPE html><html><head><title>R: Get/set underlying &quot;base&quot; data</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>S7_data {S7}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Get/set underlying &quot;base&quot; data</h2>
+
+<h3>Description</h3>
+
+<p>When an S7 class inherits from an existing base type, it can be useful
+to work with the underlying object, i.e. the S7 object stripped of class
+and properties.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>S7_data(object)
+
+S7_data(object, check = TRUE) &lt;- value
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="object">object</code></td>
+<td>
+<p>An object from a S7 class</p>
+</td></tr>
+<tr><td><code id="check">check</code></td>
+<td>
+<p>If <code>TRUE</code>, check that <code>value</code> is of the correct type and run
+<code><a href="../../S7/help/validate.html">validate()</a></code> on the object before returning.</p>
+</td></tr>
+<tr><td><code id="value">value</code></td>
+<td>
+<p>Object used to replace the underlying data.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p><code>S7_data()</code> returns the data stored in the base object;
+<code style="white-space: pre;">&#8288;S7_data&lt;-()&#8288;</code> is called for its side-effects and returns <code>object</code>
+invisibly.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>Text &lt;- new_class("Text", parent = class_character)
+y &lt;- Text(c(foo = "bar"))
+y
+S7_data(y)
+
+S7_data(y) &lt;- c("a", "b")
+y
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>S7</em> version 0.2.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html><html><head><title>R: Continuous and binned colour scales</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>scale_colour_continuous {ggplot2}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Continuous and binned colour scales</h2>
+
+<h3>Description</h3>
+
+<p>The scales <code>scale_colour_continuous()</code> and <code>scale_fill_continuous()</code> are
+the default colour scales ggplot2 uses when continuous data values are
+mapped onto the <code>colour</code> or <code>fill</code> aesthetics, respectively. The scales
+<code>scale_colour_binned()</code> and <code>scale_fill_binned()</code> are equivalent scale
+functions that assign discrete color bins to the continuous values
+instead of using a continuous color spectrum.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>scale_colour_continuous(
+  ...,
+  palette = NULL,
+  aesthetics = "colour",
+  guide = "colourbar",
+  na.value = "grey50",
+  type = getOption("ggplot2.continuous.colour")
+)
+
+scale_fill_continuous(
+  ...,
+  palette = NULL,
+  aesthetics = "fill",
+  guide = "colourbar",
+  na.value = "grey50",
+  type = getOption("ggplot2.continuous.fill")
+)
+
+scale_colour_binned(
+  ...,
+  palette = NULL,
+  aesthetics = "colour",
+  guide = "coloursteps",
+  na.value = "grey50",
+  type = getOption("ggplot2.binned.colour")
+)
+
+scale_fill_binned(
+  ...,
+  palette = NULL,
+  aesthetics = "fill",
+  guide = "coloursteps",
+  na.value = "grey50",
+  type = getOption("ggplot2.binned.fill")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Additional parameters passed on to the scale type</p>
+</td></tr>
+<tr><td><code id="palette">palette</code></td>
+<td>
+<p>One of the following:
+</p>
+
+<ul>
+<li> <p><code>NULL</code> for the default palette stored in the theme.
+</p>
+</li>
+<li><p> a character vector of colours.
+</p>
+</li>
+<li><p> a single string naming a palette.
+</p>
+</li>
+<li><p> a palette function that when called with a numeric vector with values
+between 0 and 1 returns the corresponding output values.
+</p>
+</li></ul>
+</td></tr>
+<tr><td><code id="aesthetics">aesthetics</code></td>
+<td>
+<p>The names of the aesthetics that this scale works with.</p>
+</td></tr>
+<tr><td><code id="guide">guide</code></td>
+<td>
+<p>A function used to create a guide or its name. See
+<code><a href="../../ggplot2/help/guides.html">guides()</a></code> for more information.</p>
+</td></tr>
+<tr><td><code id="na.value">na.value</code></td>
+<td>
+<p>Missing values will be replaced with this value.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded"><img src="../help/figures/lifecycle-superseded.svg" alt='[Superseded]' /></a> One of the following:
+</p>
+
+<ul>
+<li><p> &quot;gradient&quot; (the default)
+</p>
+</li>
+<li><p> &quot;viridis&quot;
+</p>
+</li>
+<li><p> A function that returns a continuous colour scale.
+</p>
+</li></ul>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#superseded"><img src="../help/figures/lifecycle-superseded.svg" alt='[Superseded]' /></a>: The mechanism of setting defaults via
+<code><a href="../../base/html/options.html">options()</a></code> is superseded by theme settings. The preferred method to change
+the default palette of scales is via the theme, for example:
+<code>theme(palette.colour.continuous = scales::pal_viridis())</code>. The
+<code>ggplot2.continuous.colour</code> and <code>ggplot2.continuous.fill</code> options could be
+used to set default continuous scales and <code>ggplot2.binned.colour</code> and
+<code>ggplot2.binned.fill</code> options to set default binned scales.
+</p>
+<p>These scale functions are meant to provide simple defaults. If
+you want to manually set the colors of a scale, consider using
+<code><a href="../../ggplot2/help/scale_colour_gradient.html">scale_colour_gradient()</a></code> or <code><a href="../../ggplot2/help/scale_colour_steps.html">scale_colour_steps()</a></code>.
+</p>
+
+
+<h3>Color Blindness</h3>
+
+<p>Many color palettes derived from RGB combinations (like the &quot;rainbow&quot; color
+palette) are not suitable to support all viewers, especially those with
+color vision deficiencies. Using <code>viridis</code> type, which is perceptually
+uniform in both colour and black-and-white display is an easy option to
+ensure good perceptive properties of your visualizations.
+The colorspace package offers functionalities
+</p>
+
+<ul>
+<li><p> to generate color palettes with good perceptive properties,
+</p>
+</li>
+<li><p> to analyse a given color palette, like emulating color blindness,
+</p>
+</li>
+<li><p> and to modify a given color palette for better perceptivity.
+</p>
+</li></ul>
+
+<p>For more information on color vision deficiencies and suitable color choices
+see the <a href="https://arxiv.org/abs/1903.06490">paper on the colorspace package</a>
+and references therein.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href="../../ggplot2/help/scale_colour_gradient.html">scale_colour_gradient()</a></code>, <code><a href="../../ggplot2/help/scale_colour_viridis_c.html">scale_colour_viridis_c()</a></code>,
+<code><a href="../../ggplot2/help/scale_colour_steps.html">scale_colour_steps()</a></code>, <code><a href="../../ggplot2/help/scale_colour_viridis_b.html">scale_colour_viridis_b()</a></code>, <code><a href="../../ggplot2/help/scale_fill_gradient.html">scale_fill_gradient()</a></code>,
+<code><a href="../../ggplot2/help/scale_fill_viridis_c.html">scale_fill_viridis_c()</a></code>, <code><a href="../../ggplot2/help/scale_fill_steps.html">scale_fill_steps()</a></code>, and <code><a href="../../ggplot2/help/scale_fill_viridis_b.html">scale_fill_viridis_b()</a></code>
+</p>
+<p>The documentation on <a href="../../ggplot2/help/aes_colour_fill_alpha.html">colour aesthetics</a>.
+</p>
+<p>The <a href="https://ggplot2-book.org/scales-colour#sec-colour-continuous">continuous colour scales section</a> of the online ggplot2 book.
+</p>
+<p>Other colour scales: 
+<code><a href="../../ggplot2/help/scale_alpha.html">scale_alpha</a>()</code>,
+<code><a href="../../ggplot2/help/scale_colour_brewer.html">scale_colour_brewer</a>()</code>,
+<code><a href="../../ggplot2/help/scale_colour_gradient.html">scale_colour_gradient</a>()</code>,
+<code><a href="../../ggplot2/help/scale_colour_grey.html">scale_colour_grey</a>()</code>,
+<code><a href="../../ggplot2/help/scale_colour_hue.html">scale_colour_hue</a>()</code>,
+<code><a href="../../ggplot2/help/scale_colour_identity.html">scale_colour_identity</a>()</code>,
+<code><a href="../../ggplot2/help/scale_colour_manual.html">scale_colour_manual</a>()</code>,
+<code><a href="../../ggplot2/help/scale_colour_steps.html">scale_colour_steps</a>()</code>,
+<code><a href="../../ggplot2/help/scale_colour_viridis_d.html">scale_colour_viridis_d</a>()</code>
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># A standard plot
+p &lt;- ggplot(mpg, aes(displ, hwy, colour = cty)) +
+  geom_point()
+
+# You can use the scale to give a palette directly
+p + scale_colour_continuous(palette = c("#FEE0D2", "#FC9272", "#DE2D26"))
+
+# The default colours are encoded into the theme
+p + theme(palette.colour.continuous = c("#DEEBF7", "#9ECAE1", "#3182BD"))
+
+# You can globally set default colour palette via the theme
+old &lt;- update_theme(palette.colour.continuous = c("#E5F5E0", "#A1D99B", "#31A354"))
+
+# Plot now shows new global default
+p
+
+# The default binned colour scale uses the continuous palette
+p + scale_colour_binned() +
+  theme(palette.colour.continuous = c("#EFEDF5", "#BCBDDC", "#756BB1"))
+
+# Restoring the previous theme
+theme_set(old)
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>ggplot2</em> version 4.0.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

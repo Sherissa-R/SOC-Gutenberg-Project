@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head><title>R: Supplement the data fitted to a linear model with model fit...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>fortify.lm {ggplot2}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Supplement the data fitted to a linear model with model fit statistics.</h2>
+
+<h3>Description</h3>
+
+<p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated"><img src="../help/figures/lifecycle-deprecated.svg" alt='[Deprecated]' /></a>
+</p>
+<p>This method is deprecated because using <code>broom::augment()</code> is a better
+solution to supplement data from a linear model.
+If you have missing values in your model data, you may need to refit
+the model with <code>na.action = na.exclude</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>## S3 method for class 'lm'
+fortify(model, data = model$model, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="model">model</code></td>
+<td>
+<p>linear model</p>
+</td></tr>
+<tr><td><code id="data">data</code></td>
+<td>
+<p>data set, defaults to data used to fit model</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>not used by this method</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>The original data with extra columns:
+</p>
+<table>
+<tr><td><code>.hat</code></td>
+<td>
+<p>Diagonal of the hat matrix</p>
+</td></tr>
+<tr><td><code>.sigma</code></td>
+<td>
+<p>Estimate of residual standard deviation when
+corresponding observation is dropped from model</p>
+</td></tr>
+<tr><td><code>.cooksd</code></td>
+<td>
+<p>Cooks distance, <code><a href="../../stats/html/influence.measures.html">cooks.distance()</a></code></p>
+</td></tr>
+<tr><td><code>.fitted</code></td>
+<td>
+<p>Fitted values of model</p>
+</td></tr>
+<tr><td><code>.resid</code></td>
+<td>
+<p>Residuals</p>
+</td></tr>
+<tr><td><code>.stdresid</code></td>
+<td>
+<p>Standardised residuals</p>
+</td></tr>
+</table>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+mod &lt;- lm(mpg ~ wt, data = mtcars)
+
+# Show augmented model
+head(augment(mod))
+head(fortify(mod))
+
+# Using augment to convert model to ready-to-plot data
+ggplot(augment(mod), aes(.fitted, .resid)) +
+  geom_point() +
+  geom_hline(yintercept = 0) +
+  geom_smooth(se = FALSE)
+
+# Colouring by original data not included in the model
+ggplot(augment(mod, mtcars), aes(.fitted, .std.resid, colour = factor(cyl))) +
+  geom_point()
+
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>ggplot2</em> version 4.0.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

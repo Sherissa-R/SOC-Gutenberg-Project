@@ -1,0 +1,88 @@
+<!DOCTYPE html><html><head><title>R: Reports wether 'x' is a type of object</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>is_ggproto {ggplot2}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Reports wether <code>x</code> is a type of object</h2>
+
+<h3>Description</h3>
+
+<p>Reports wether <code>x</code> is a type of object
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>is_ggproto(x)
+
+is.ggproto(x) # Deprecated
+
+is_mapping(x)
+
+is_geom(x)
+
+is_layer(x)
+
+is_coord(x)
+
+is.Coord(x) # Deprecated
+
+is_facet(x)
+
+is.facet(x) # Deprecated
+
+is_stat(x)
+
+is_margin(x)
+
+is_theme_element(x, type = "any")
+
+is_guide(x)
+
+is_guides(x)
+
+is_ggplot(x)
+
+is.ggplot(x) # Deprecated
+
+is_position(x)
+
+is_scale(x)
+
+is_theme(x)
+
+is.theme(x) # Deprecated
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="x">x</code></td>
+<td>
+<p>An object to test</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p>For testing elements: the type of element to expect. One of
+<code>"blank"</code>, <code>"rect"</code>, <code>"line"</code>, <code>"text"</code>, <code>"polygon"</code>, <code>"point"</code> or <code>"geom"</code>.</p>
+</td></tr>
+</table>
+
+<hr /><div style="text-align: center;">[Package <em>ggplot2</em> version 4.0.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

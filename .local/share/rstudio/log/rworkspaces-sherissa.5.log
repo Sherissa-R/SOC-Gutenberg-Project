@@ -1,0 +1,95 @@
+2025-09-13T22:45:06.528617Z [rworkspaces-sherissa.reid33] DEBUG Starting workspaces process: rworkspaces-sherissa.reid33 pid: 3185618
+2025-09-13T22:45:06.529411Z [rworkspaces-sherissa.reid33] DEBUG (PID 3185618): Initialized file locks (lock-type=linkbased, use-symlinks=false, timeout-interval=30s, refresh-rate=20s, log-file=)
+2025-09-13T22:45:06.529523Z [rworkspaces-sherissa.reid33] DEBUG Not load balancing rworkspaces: project=&id=&node=
+2025-09-13T22:45:06.529655Z [rworkspaces-sherissa.reid33] DEBUG Listening for http requests on local stream path: /var/run/rstudio-server/rstudio-rsession/sherissa.reid33-ds/3c286bd3/3c286bd3
+2025-09-13T22:45:06.529939Z [rworkspaces-sherissa.reid33] DEBUG Monitor file system changes for path: /home/sherissa.reid33/.local/share/rstudio/sessions/active
+2025-09-13T22:45:06.529976Z [rworkspaces-sherissa.reid33] DEBUG Monitoring changes for: /home/sherissa.reid33/.local/share/rstudio/sessions/active (recursive)
+2025-09-13T22:45:06.530043Z [rworkspaces-sherissa.reid33] DEBUG Monitor file system changes for path: /home/sherissa.reid33/.local/share/rstudio/monitored/lists
+2025-09-13T22:45:06.530163Z [rworkspaces-sherissa.reid33] DEBUG Monitoring changes for: /home/sherissa.reid33/.local/share/rstudio/monitored/lists
+2025-09-13T22:45:06.530242Z [rworkspaces-sherissa.reid33] DEBUG Monitor file system changes for path: /home/sherissa.reid33/.config/rstudio
+2025-09-13T22:45:06.530270Z [rworkspaces-sherissa.reid33] DEBUG Monitoring changes for: /home/sherissa.reid33/.config/rstudio
+2025-09-13T22:45:06.530323Z [rworkspaces-sherissa.reid33] DEBUG Monitor file system changes for path: /var/lib/rstudio-server/shared-storage/shared-projects
+2025-09-13T22:45:06.530349Z [rworkspaces-sherissa.reid33] DEBUG Monitoring changes for: /var/lib/rstudio-server/shared-storage/shared-projects
+2025-09-13T22:45:06.554902Z [rworkspaces-sherissa.reid33] DEBUG Creating new session: 0db5aaef:RStudio project: none dir: ~
+2025-09-13T22:45:06.555510Z [rworkspaces-sherissa.reid33] DEBUG Creating URL for new session: /s/a472ccfc78a310db5aaef/
+2025-09-13T22:45:06.930668Z [rworkspaces-sherissa.reid33] DEBUG Active sessions main dir changed path: /home/sherissa.reid33/.local/share/rstudio/sessions/active/session-0db5aaef
+2025-09-13T22:45:06.930766Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: properites
+2025-09-13T22:45:06.930813Z [rworkspaces-sherissa.reid33] DEBUG Ignoring activityState file change with state: launching
+2025-09-13T22:45:06.930842Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: created
+2025-09-13T22:45:06.930879Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: editor
+2025-09-13T22:45:06.930906Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: initial
+2025-09-13T22:45:06.930931Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: label
+2025-09-13T22:45:06.930958Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: last-used file change
+2025-09-13T22:45:06.930984Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: last_resumed
+2025-09-13T22:45:06.931011Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: launch-parameters
+2025-09-13T22:45:06.931037Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: project
+2025-09-13T22:45:06.931062Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: running file change
+2025-09-13T22:45:06.931088Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: working-dir
+2025-09-13T22:45:06.931110Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 3 change types
+2025-09-13T22:45:07.626448Z [rworkspaces-sherissa.reid33] DEBUG Received local session status event: {|||    "username": "sherissa.reid33",|||    "status": "Starting",|||    "sessionId": "0db5aaef",|||    "pid": 3186868,|||    "exitCode": -1|||}
+2025-09-13T22:45:07.626731Z [rworkspaces-sherissa.reid33] DEBUG Updating activityState to: starting for session status: Starting with previous state: launching for: 0db5aaef
+2025-09-13T22:45:07.931808Z [rworkspaces-sherissa.reid33] DEBUG Ignoring activityState file change with state: starting
+2025-09-13T22:45:07.931995Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: last_state_updated
+2025-09-13T22:45:07.932025Z [rworkspaces-sherissa.reid33] DEBUG No detected model changes from file change event
+2025-09-13T22:45:08.532299Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: initial
+2025-09-13T22:45:08.532397Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: working-dir
+2025-09-13T22:45:08.532424Z [rworkspaces-sherissa.reid33] DEBUG No detected model changes from file change event
+2025-09-13T22:45:08.932621Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: graphics-r3
+2025-09-13T22:45:08.932720Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: session-persistent-state
+2025-09-13T22:45:08.932765Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: console07
+2025-09-13T22:45:08.932807Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: blocking_suspend
+2025-09-13T22:45:08.932836Z [rworkspaces-sherissa.reid33] DEBUG No detected model changes from file change event
+2025-09-13T22:45:09.132974Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: session-persistent-state
+2025-09-13T22:45:09.133069Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: last-used file change
+2025-09-13T22:45:09.133100Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: running file change
+2025-09-13T22:45:09.133129Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: r-version
+2025-09-13T22:45:09.133156Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: r-version-home
+2025-09-13T22:45:09.133182Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: r-version-label
+2025-09-13T22:45:09.133222Z [rworkspaces-sherissa.reid33] DEBUG New activityState from file change: running for: activity_state
+2025-09-13T22:45:09.133250Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: last_state_updated
+2025-09-13T22:45:09.133277Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: save_prompt_required
+2025-09-13T22:45:09.133303Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: explorer-cache
+2025-09-13T22:45:09.133330Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: working-dir
+2025-09-13T22:45:09.133357Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: viewer-cache
+2025-09-13T22:45:09.133379Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 3 change types
+2025-09-13T22:45:09.133413Z [rworkspaces-sherissa.reid33] DEBUG User settings dir changed: /home/sherissa.reid33/.config/rstudio/rstudio-prefs.json
+2025-09-13T22:45:09.133438Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:45:10.333919Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: empty.png
+2025-09-13T22:45:10.334043Z [rworkspaces-sherissa.reid33] DEBUG No detected model changes from file change event
+2025-09-13T22:45:58.359304Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: executing file change
+2025-09-13T22:45:58.359436Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:46:11.967589Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: last-used file change
+2025-09-13T22:46:11.967694Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:46:12.167842Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: executing file change
+2025-09-13T22:46:12.167994Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:47:11.601126Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: last-used file change
+2025-09-13T22:47:11.601242Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:48:10.433242Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: executing file change
+2025-09-13T22:48:10.433382Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:48:11.834111Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: last-used file change
+2025-09-13T22:48:11.834231Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:48:13.635472Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: save_prompt_required
+2025-09-13T22:48:13.635570Z [rworkspaces-sherissa.reid33] DEBUG No detected model changes from file change event
+2025-09-13T22:48:14.035952Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: executing file change
+2025-09-13T22:48:14.036115Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:48:53.460747Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: INDEX001
+2025-09-13T22:48:53.460877Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: 527E5022
+2025-09-13T22:48:53.460909Z [rworkspaces-sherissa.reid33] DEBUG No detected model changes from file change event
+2025-09-13T22:48:53.661070Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: 527E5022
+2025-09-13T22:48:53.661192Z [rworkspaces-sherissa.reid33] DEBUG No detected model changes from file change event
+2025-09-13T22:48:55.262186Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: blocking_suspend
+2025-09-13T22:48:55.262298Z [rworkspaces-sherissa.reid33] DEBUG No detected model changes from file change event
+2025-09-13T22:48:55.462476Z [rworkspaces-sherissa.reid33] DEBUG Active sessions file changed ignored for: INDEX001
+2025-09-13T22:48:55.462610Z [rworkspaces-sherissa.reid33] DEBUG No detected model changes from file change event
+2025-09-13T22:49:31.484461Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: executing file change
+2025-09-13T22:49:31.484600Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:49:32.685234Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: executing file change
+2025-09-13T22:49:32.685351Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:50:11.106895Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: executing file change
+2025-09-13T22:50:11.107213Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:50:11.707602Z [rworkspaces-sherissa.reid33] DEBUG Detected session status change for: last-used file change
+2025-09-13T22:50:11.707727Z [rworkspaces-sherissa.reid33] DEBUG Calling file changed handler with: 1 change types
+2025-09-13T22:51:06.839456Z [rworkspaces-sherissa.reid33] DEBUG Stopping server due to timeout
+2025-09-13T22:51:06.839683Z [rworkspaces-sherissa.reid33] DEBUG Stopping server: RStudio Workspaces
+2025-09-13T22:51:06.839745Z [rworkspaces-sherissa.reid33] DEBUG Closing connection that never started
+2025-09-13T22:51:06.839773Z [rworkspaces-sherissa.reid33] DEBUG Server stopped: RStudio Workspaces

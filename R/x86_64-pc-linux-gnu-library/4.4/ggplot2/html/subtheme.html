@@ -1,0 +1,251 @@
+<!DOCTYPE html><html><head><title>R: Shortcuts for theme settings</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>subtheme {ggplot2}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Shortcuts for theme settings</h2>
+
+<h3>Description</h3>
+
+<p>This collection of functions serves as a shortcut for <code><a href="../../ggplot2/help/theme.html">theme()</a></code> with
+shorter argument names. Besides the shorter arguments, it also helps in
+keeping theme declarations more organised.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>theme_sub_axis(title, text, ticks, ticks.length, line, minor.ticks.length)
+
+theme_sub_axis_x(title, text, ticks, ticks.length, line, minor.ticks.length)
+
+theme_sub_axis_y(title, text, ticks, ticks.length, line, minor.ticks.length)
+
+theme_sub_axis_bottom(
+  title,
+  text,
+  ticks,
+  ticks.length,
+  line,
+  minor.ticks,
+  minor.ticks.length
+)
+
+theme_sub_axis_top(
+  title,
+  text,
+  ticks,
+  ticks.length,
+  line,
+  minor.ticks,
+  minor.ticks.length
+)
+
+theme_sub_axis_left(
+  title,
+  text,
+  ticks,
+  ticks.length,
+  line,
+  minor.ticks,
+  minor.ticks.length
+)
+
+theme_sub_axis_right(
+  title,
+  text,
+  ticks,
+  ticks.length,
+  line,
+  minor.ticks,
+  minor.ticks.length
+)
+
+theme_sub_legend(
+  text,
+  text.position,
+  title,
+  title.position,
+  background,
+  frame,
+  ticks,
+  ticks.length,
+  axis.line,
+  spacing,
+  spacing.x,
+  spacing.y,
+  margin,
+  key,
+  key.size,
+  key.height,
+  key.width,
+  key.spacing,
+  key.spacing.x,
+  key.spacing.y,
+  key.justification,
+  byrow,
+  position,
+  direction,
+  location,
+  position.inside,
+  justification,
+  justification.top,
+  justification.bottom,
+  justification.left,
+  justification.right,
+  justification.inside,
+  box,
+  box.just,
+  box.margin,
+  box.background,
+  box.spacing
+)
+
+theme_sub_panel(
+  background,
+  border,
+  widths,
+  heights,
+  spacing,
+  spacing.x,
+  spacing.y,
+  grid,
+  grid.major,
+  grid.minor,
+  grid.major.x,
+  grid.major.y,
+  grid.minor.x,
+  grid.minor.y,
+  ontop
+)
+
+theme_sub_plot(
+  background,
+  title,
+  title.position,
+  subtitle,
+  caption,
+  caption.position,
+  tag,
+  tag.position,
+  tag.location,
+  margin
+)
+
+theme_sub_strip(
+  background,
+  background.x,
+  background.y,
+  clip,
+  placement,
+  text,
+  text.x,
+  text.x.bottom,
+  text.x.top,
+  text.y,
+  text.y.left,
+  text.y.right,
+  switch.pad.grid,
+  switch.pad.wrap
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="axis.line">axis.line</code>, <code id="background">background</code>, <code id="background.x">background.x</code>, <code id="background.y">background.y</code>, <code id="border">border</code>, <code id="box">box</code>, <code id="box.background">box.background</code>, <code id="box.just">box.just</code>, <code id="box.margin">box.margin</code>, <code id="box.spacing">box.spacing</code>, <code id="byrow">byrow</code>, <code id="caption">caption</code>, <code id="caption.position">caption.position</code>, <code id="clip">clip</code>, <code id="direction">direction</code>, <code id="frame">frame</code>, <code id="grid">grid</code>, <code id="grid.major">grid.major</code>, <code id="grid.major.x">grid.major.x</code>, <code id="grid.major.y">grid.major.y</code>, <code id="grid.minor">grid.minor</code>, <code id="grid.minor.x">grid.minor.x</code>, <code id="grid.minor.y">grid.minor.y</code>, <code id="heights">heights</code>, <code id="justification">justification</code>, <code id="justification.bottom">justification.bottom</code>, <code id="justification.inside">justification.inside</code>, <code id="justification.left">justification.left</code>, <code id="justification.right">justification.right</code>, <code id="justification.top">justification.top</code>, <code id="key">key</code>, <code id="key.height">key.height</code>, <code id="key.justification">key.justification</code>, <code id="key.size">key.size</code>, <code id="key.spacing">key.spacing</code>, <code id="key.spacing.x">key.spacing.x</code>, <code id="key.spacing.y">key.spacing.y</code>, <code id="key.width">key.width</code>, <code id="line">line</code>, <code id="location">location</code>, <code id="margin">margin</code>, <code id="minor.ticks">minor.ticks</code>, <code id="minor.ticks.length">minor.ticks.length</code>, <code id="ontop">ontop</code>, <code id="placement">placement</code>, <code id="position">position</code>, <code id="position.inside">position.inside</code>, <code id="spacing">spacing</code>, <code id="spacing.x">spacing.x</code>, <code id="spacing.y">spacing.y</code>, <code id="subtitle">subtitle</code>, <code id="switch.pad.grid">switch.pad.grid</code>, <code id="switch.pad.wrap">switch.pad.wrap</code>, <code id="tag">tag</code>, <code id="tag.location">tag.location</code>, <code id="tag.position">tag.position</code>, <code id="text">text</code>, <code id="text.position">text.position</code>, <code id="text.x">text.x</code>, <code id="text.x.bottom">text.x.bottom</code>, <code id="text.x.top">text.x.top</code>, <code id="text.y">text.y</code>, <code id="text.y.left">text.y.left</code>, <code id="text.y.right">text.y.right</code>, <code id="ticks">ticks</code>, <code id="ticks.length">ticks.length</code>, <code id="title">title</code>, <code id="title.position">title.position</code>, <code id="widths">widths</code></td>
+<td>
+<p>Arguments that are renamed and passed on to <code><a href="../../ggplot2/help/theme.html">theme()</a></code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A <code>theme</code>-class object that can be added to a plot.
+</p>
+
+
+<h3>Functions</h3>
+
+
+<ul>
+<li> <p><code>theme_sub_axis()</code>: Theme specification for all axes.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_x()</code>: Theme specification for both x axes.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_y()</code>: Theme specification for both y axes.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_bottom()</code>: Theme specification for the bottom x axis.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_top()</code>: Theme specification for the top x axis.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_left()</code>: Theme specification for the left y axis.
+</p>
+</li>
+<li> <p><code>theme_sub_axis_right()</code>: Theme specification for the right y axis.
+</p>
+</li>
+<li> <p><code>theme_sub_legend()</code>: Theme specification for the legend.
+</p>
+</li>
+<li> <p><code>theme_sub_panel()</code>: Theme specification for the panels.
+</p>
+</li>
+<li> <p><code>theme_sub_plot()</code>: Theme specification for the whole plot.
+</p>
+</li>
+<li> <p><code>theme_sub_strip()</code>: Theme specification for facet strips.
+</p>
+</li></ul>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># A standard plot
+p &lt;- ggplot(mtcars, aes(disp, mpg, colour = drat)) +
+  geom_point()
+
+red_text &lt;- element_text(colour = "red")
+red_line &lt;- element_line(colour = "red")
+
+# The theme settings below:
+p + theme(
+  axis.title.x.bottom = red_text,
+  axis.text.x.bottom  = red_text,
+  axis.line.x.bottom  = red_line,
+  axis.ticks.x.bottom = red_line
+)
+
+# Are equivalent to these less verbose theme settings
+p + theme_sub_axis_bottom(
+  title = red_text,
+  text  = red_text,
+  line  = red_line,
+  ticks = red_line
+)
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>ggplot2</em> version 4.0.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

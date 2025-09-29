@@ -1,0 +1,78 @@
+---
+title: "Word Frequency Analysis in Shakespeare's *Romeo and Juliet* and *Hamlet*"
+author: "Sherissa Reid"
+  - name: Brent Thorne
+    affil: 1
+    orcid: '0000-0002-1099-3857'
+  - name: Another G. Author
+    affil: 2
+affiliation:
+  - num: 1
+    address: Department of Earth Science, Brock University
+  - num: 2
+    address: Department of Graphics and Layouts, University of Posters; Canada
+column_numbers: 3
+logoright_name: https&#58;//raw.githubusercontent.com/brentthorne/posterdown/master/images/betterhexlogo.png
+logoleft_name: https&#58;//raw.githubusercontent.com/brentthorne/posterdown/master/images/betterhexlogo.png
+output: 
+  posterdown::posterdown_html:
+    self_contained: false
+bibliography: packages.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
+
+# Introduction
+
+This poster explores the most frequently used words in William Shakespeare’s plays Romeo and Juliet and Hamlet.
+By examining word frequencies, we can uncover thematic emphases, character prominence, and stylistic tendencies in Shakespeare’s writing. 
+
+## Objectives
+
+1. Easy to use reproducible poster design. 
+2. Integration with R Markdown.
+3. Easy transition from `posterdown` to `pagedown` report or manuscript documents [@R-pagedown].
+
+# Methods
+
+-Texts of Romeo and Juliet and Hamlet were processed.
+
+-Common words and character names were extracted and counted.
+
+-Visualizations include word clouds and a bar chart of top terms.
+
+# Results
+
+The following word cloud highlights the most commonly used words in Romeo and Juliet:
+
+```{r}
+knitr::include_graphics("Screenshot 2025-09-25 at 10.22.41 PM.png")
+```
+
+This bar chart shows the ten most frequent words:
+
+```{r}
+knitr::include_graphics("Screenshot 2025-09-25 at 10.23.49 PM.png")
+```
+
+The word cloud below visualizes the most frequent words in Hamlet:
+
+```{r}
+knitr::include_graphics("Screenshot 2025-09-25 at 10.24.52 PM.png")
+```
+
+# Next Steps
+
+Aliquam sed faucibus risus, quis efficitur erat. Vestibulum semper mauris quis tempus eleifend. Aliquam sagittis dictum ipsum, quis viverra ligula eleifend ut. Curabitur sagittis vitae arcu eget faucibus. In non elementum felis. Duis et aliquam nunc. Nunc pulvinar sapien nunc, vel pretium nisi efficitur in. Fusce fringilla maximus leo et maximus. Fusce at ligula laoreet, iaculis mi at, auctor odio. Praesent sed elementum justo. Aenean consectetur risus rhoncus tincidunt efficitur. Praesent dictum mauris at diam maximus maximus [@R-posterdown].
+
+# Conclusion
+
+Try `posterdown` out! Hopefully you like it!
+
+```{r, include=FALSE}
+knitr::write_bib(c('knitr','rmarkdown','posterdown','pagedown'), 'packages.bib')
+```
+
+# References

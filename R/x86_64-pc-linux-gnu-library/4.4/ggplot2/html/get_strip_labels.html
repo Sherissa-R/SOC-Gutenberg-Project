@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><title>R: Accessing a plot's facet strip labels</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>get_strip_labels {ggplot2}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Accessing a plot's facet strip labels</h2>
+
+<h3>Description</h3>
+
+<p>This functions retrieves labels from facet strips with the labeller applied.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>get_strip_labels(plot = get_last_plot())
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A ggplot or build ggplot object.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p><code>NULL</code> if there are no labels, otherwise a list of data.frames
+containing the labels.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Basic plot
+p &lt;- ggplot(mpg, aes(displ, hwy)) +
+  geom_point()
+
+get_strip_labels(p) # empty facets
+get_strip_labels(p + facet_wrap(year ~ cyl))
+get_strip_labels(p + facet_grid(year ~ cyl))
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>ggplot2</em> version 4.0.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

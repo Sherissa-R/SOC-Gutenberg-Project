@@ -1,0 +1,138 @@
+---
+title: "Gutenberg Project"
+output: html_document
+date: "2025-09-13"
+---
+
+
+
+
+```{r}
+install.packages("gutenbergr")
+library(gutenbergr)
+library(tidytext)
+library(wordcloud)
+```
+```{r}
+library(dplyr)
+library(ggplot2)
+```
+
+```{r}
+book_crude <- gutenberg_download(1513) 
+```
+
+
+```{r}
+book_words <- book_crude %>%
+  mutate(LineNumber = row_number())%>%
+  unnest_tokens(word, text)
+```
+
+```{r}
+book_words_clean <- book_words %>%
+  anti_join(stop_words)
+```
+
+```{r}
+book_words_clean %>%
+  count(word) %>%
+  top_n(10)
+```
+
+```{r}
+word_count <- book_words_clean %>%
+  count(word)
+```
+
+
+
+```{r}
+wordcloud(words = word_count$word, freq = word_count$n, max.words = 50)
+```
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+```{r}
+print(word_count)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(word_count)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+
+```{r}
+word_count %>%
+  top_n(10) %>%
+  ggplot(aes(x = reorder(word, n), y = n)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() + # Flip coordinates for easier reading of word labels
+  labs(
+    title = "Top 10 Word Counts in Romeo & Juliet",
+    x = "Words",
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+book_hamlet <- gutenberg_download(1524)
+```
+
+```{r}
+hamlet_words <- book_hamlet %>%
+  mutate(LineNumber = row_number())%>%
+  unnest_tokens(word, text)
+```
+
+```{r}
+hamlet_words_clean <- hamlet_words %>%
+  anti_join(stop_words)
+```
+
+```{r}
+hamlet_words_clean %>%
+  count(word) %>%
+  top_n(10)
+```
+
+```{r}
+word_count_ham <- hamlet_words_clean %>%
+  count(word)
+```
+
+```{r}
+wordcloud(words = word_count_ham$word, freq = word_count_ham$n, max.words = 50)
+```
+
+```{r}
+print(word_count_ham)
+```
+
+```{r}
+word_count_ham %>%
+  top_n(10) %>%
+  ggplot(aes(x = reorder(word, n), y = n)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() + # Flip coordinates for easier reading of word labels
+  labs(
+    title = "Top 10 Word Counts in Hamlet",
+    x = "Words",
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+

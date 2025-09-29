@@ -1,0 +1,198 @@
+1757803558132:install.packages("gutenbergr")
+1757803571695:library(gutenbergr)
+1757803690136:book_crude <- gutenberg_download(1513)
+1757803771245:library(tidytext)
+1757804077587:knitr::opts_chunk$set(echo = TRUE)
+1757804077770:install.packages("gutenbergr")
+1757804077789:library(gutenbergr)
+1757804077790:library(tidytext)
+1757804137711:knitr::opts_chunk$set(echo = TRUE)
+1757804137878:install.packages("gutenbergr")
+1757804149740:library(gutenbergr)
+1757804149759:library(tidytext)
+1757804150765:library(wordcloud)
+1757804225449:book_words <- book_crude %>%
+1757804225450:mutate(LineNumber = row_number()) %>%
+1757804225450:unnest_tokens(word, text)
+1757804281466:book_words <- book_crude%>%
+1757804281467:mutate(LineNumber = row_number())%>%
+1757804281467:unnest_tokens(word, text)
+1757804296931:book_words <- book_crude
+1757804296944:%>%
+1757804311038:book_words <- book_crude %>%
+1757804311038:mutate(LineNumber = row_number())
+1757804691094:library(dplyr)
+1757804705356:book_words <- book_crude %>%
+1757804705357:mutate(LineNumber = row_number())%>%
+1757804705357:unnest_tokens(word, text)
+1757804743612:book_words_clean <- book_words %>%
+1757804743613:anti_join(stop_words)
+1757804790598:book_words_clean <- book_words %>%
+1757804790599:anti_join(stop_words)
+1757804814898:View(book_words_clean)
+1757804864422:book_words_clean %>%
+1757804864422:count(word) %>%
+1757804864423:top_n(10)
+1757804980927:word_count <- book_words_clean %>%
+1757804980928:count(word)
+1757804989371:View(word_count)
+1757805010440:wordcloud(words = word_count$word, freq = word_count$n, max.words = max)
+1757805400325:wordcloud(words = word_count$word, freq = word_count$n, max.words(50) = max)
+1757805438193:wordcloud(words = word_count$word, freq = word_count$n, max.words = 50)
+1758048575479:knitr::opts_chunk$set(echo = TRUE)
+1758048575674:summary(word)
+1758048580783:install.packages("gutenbergr")
+1758048594929:library(gutenbergr)
+1758048594938:library(tidytext)
+1758048596292:library(wordcloud)
+1758048611635:library(dplyr)
+1758048631221:book_words <- book_crude %>%
+1758048631222:mutate(LineNumber = row_number())%>%
+1758048631223:unnest_tokens(word, text)
+1758048752516:book_crude <- gutenberg_download(1513)
+1758048760998:book_words <- book_crude %>%
+1758048760999:mutate(LineNumber = row_number())%>%
+1758048760999:unnest_tokens(word, text)
+1758048764358:book_words_clean <- book_words %>%
+1758048764359:anti_join(stop_words)
+1758048767132:book_words_clean %>%
+1758048767133:count(word) %>%
+1758048767134:top_n(10)
+1758048769956:word_count <- book_words_clean %>%
+1758048769957:count(word)
+1758048773381:wordcloud(words = word_count$word, freq = word_count$n, max.words = 50)
+1758048874724:summary(word)
+1758048932714:summary(word)
+1758048942295:summary(word_count)
+1758048963889:plot(word_count)
+1758049614972:knitr::opts_chunk$set(echo = TRUE)
+1758049618396:plot(word_count)
+1758049729871:install.packages("ggplot2")
+1758049825037:library(dplyr)
+1758049825038:library(ggplot2)
+1758049832295:book_crude <- gutenberg_download(1513)
+1758049837793:library(dplyr)
+1758049837793:library(ggplot2)
+1758049842482:book_crude <- gutenberg_download(1513)
+1758049846052:book_words <- book_crude %>%
+1758049846052:mutate(LineNumber = row_number())%>%
+1758049846053:unnest_tokens(word, text)
+1758049848907:book_words_clean <- book_words %>%
+1758049848908:anti_join(stop_words)
+1758049851354:book_words_clean %>%
+1758049851355:count(word) %>%
+1758049851356:top_n(10)
+1758049854689:word_count <- book_words_clean %>%
+1758049854689:count(word)
+1758049857109:wordcloud(words = word_count$word, freq = word_count$n, max.words = 50)
+1758049921173:print(word_count)
+1758049992305:print(word)
+1758050025848:print(words)
+1758050112809:View(book_words_clean)
+1758050129300:View(word_count)
+1758050152525:View(book_words)
+1758050255038:print(word_count)
+1758050384069:word_counts %>%
+1758050384070:top_n(10) %>%
+1758050384071:ggplot(aes(x = reorder(word, n), y = n)) +
+1758050384071:geom_col(fill = "steelblue") +
+1758050384072:coord_flip() + # Flip coordinates for easier reading of word labels
+1758050384073:labs(
+1758050384073:title = "Top Word Counts",
+1758050384074:x = "Words",
+1758050384075:y = "Count"
+1758050384075:) +
+1758050384076:theme_minimal()
+1758050399195:word_count %>%
+1758050399196:top_n(10) %>%
+1758050399197:ggplot(aes(x = reorder(word, n), y = n)) +
+1758050399198:geom_col(fill = "steelblue") +
+1758050399198:coord_flip() + # Flip coordinates for easier reading of word labels
+1758050399199:labs(
+1758050399200:title = "Top Word Counts",
+1758050399200:x = "Words",
+1758050399201:y = "Count"
+1758050399201:) +
+1758050399202:theme_minimal()
+1758052324842:book_hamlet <- gutenberg_download(1524)
+1758052366808:hamlet_words <- book_hamlet %>%
+1758052366809:mutate(LineNumber = row_number())%>%
+1758052366809:unnest_tokens(word, text)
+1758052397132:hamlet_words_clean <- hamlet_words %>%
+1758052397133:anti_join(stop_words)
+1758052410789:hamlet_words_clean %>%
+1758052410790:count(word) %>%
+1758052410790:top_n(10)
+1758052450147:word_count_ham <- hamlet_words_clean %>%
+1758052450148:count(word)
+1758052586865:wordcloud(words = word_count_ham$word, freq = word_count_ham$n, max.words = 50)
+1758052595545:print(word_count_ham)
+1758052641537:word_count_ham %>%
+1758052641538:top_n(10) %>%
+1758052641539:ggplot(aes(x = reorder(word, n), y = n)) +
+1758052641539:geom_col(fill = "steelblue") +
+1758052641540:coord_flip() + # Flip coordinates for easier reading of word labels
+1758052641540:labs(
+1758052641541:title = "Top Word Counts",
+1758052641541:x = "Words",
+1758052641542:y = "Count"
+1758052641543:) +
+1758052641543:theme_minimal()
+1758052718976:word_count %>%
+1758052718976:top_n(10) %>%
+1758052718977:ggplot(aes(x = reorder(word, n), y = n)) +
+1758052718977:geom_col(fill = "steelblue") +
+1758052718978:coord_flip() + # Flip coordinates for easier reading of word labels
+1758052718978:labs(
+1758052718979:title = "Top 10 Word Counts in Romeo & Juliet",
+1758052718979:x = "Words",
+1758052718980:y = "Count"
+1758052718980:) +
+1758052718981:theme_minimal()
+1758052763996:word_count_ham %>%
+1758052763997:top_n(10) %>%
+1758052763998:ggplot(aes(x = reorder(word, n), y = n)) +
+1758052763998:geom_col(fill = "steelblue") +
+1758052763998:coord_flip() + # Flip coordinates for easier reading of word labels
+1758052763999:labs(
+1758052763999:title = "Top 10 Word Counts in Hamlet",
+1758052764000:x = "Words",
+1758052764000:y = "Count"
+1758052764001:) +
+1758052764001:theme_minimal()
+1758853722873:install.packages("posterdown")
+1758855711254:knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+1758855718636:knitr::include_graphics("Screenshot 2025-09-25 at 10.22.41 PM.png")
+1759093984874:knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+1759093997663:knitr::include_graphics("Screenshot 2025-09-25 at 10.22.41 PM.png")
+1759094504524:knitr::include_graphics("Screenshot 2025-09-25 at 10.22.41 PM.png")
+1759094646452:knitr::include_graphics("images/Screenshot 2025-09-25 at 10.22.41 PM.png")
+1759094954166:![A scenic landscape](Gutenburd_Official/Screenshot 2025-09-25 at 10.22.41 PM.png)
+1759095407364:knitr::include_graphics("Gutenburg_Official/Screenshot 2025-09-25 at 10.22.41 PM.png")
+1759095442667:knitr::include_graphics("Gutenburg_Official/Screenshot 2025-09-25 at 10.22.41 PM.png")
+1759095623914:getwd()
+1759095712670:setwd("/home/Gutenburg_Official")
+1759095857197:getwd()
+1759095874250:list.files()
+1759096420967:knitr::include_graphics("Gutenburg_Official/Romeo_Juliet_Wordcloud.png")
+1759096490209:knitr::include_graphics("Gutenburg_Official/Romeo_Juliet_Wordcloud.png")
+1759096726752:knitr::include_graphics("Gutenburg_Official/Romeo_Juliet_Wordcloud.png")
+1759096731692:knitr::include_graphics("Gutenburg_Official/Romeo_Juliet_Wordcloud.png")
+1759096952966:list.files("Gutenburg_Official")
+1759096997069:normalizePath("Gutenburg_Official/Romeo_Juliet_Wordcloud.png")
+1759097283171:knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Romeo_Juliet_Wordcloud.png")
+1759097711312:knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Romeo_Juliet_Plot.png")
+1759097738927:knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Hamlet_Wordcloud.png")
+1759097750206:knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Hamlet_Plot.png")
+1759097752551:knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Romeo_Juliet_Plot.png")
+1759097800274:knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Hamlet_Wordcloud.png")
+1759097820291:knitr::include_graphics("/home/sherissa.reid33/Gutenburg_Official/Hamlet_Plot.png")
+1759097834252:knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+1759099955498:install.packages("tinytex")
+1759099983447:install.packages("tinytex")
+1759100035018:knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+1759100035193:tinytex::install_tinytex()
+1759185666270:git init
+1759185970008:knitr::opts_chunk$set(echo = TRUE)
+1759185970132:git init
+1759186329171:system("git --version")

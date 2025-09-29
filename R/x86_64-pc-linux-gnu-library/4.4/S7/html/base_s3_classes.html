@@ -1,0 +1,66 @@
+<!DOCTYPE html><html><head><title>R: S7 wrappers for key S3 classes</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>base_s3_classes {S7}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>S7 wrappers for key S3 classes</h2>
+
+<h3>Description</h3>
+
+<p>S7 bundles <a href="../../S7/help/new_S3_class.html">S3 definitions</a> for key S3 classes provided by
+the base packages:
+</p>
+
+<ul>
+<li> <p><code>class_data.frame</code> for data frames.
+</p>
+</li>
+<li> <p><code>class_Date</code> for dates.
+</p>
+</li>
+<li> <p><code>class_factor</code> for factors.
+</p>
+</li>
+<li> <p><code>class_POSIXct</code>, <code>class_POSIXlt</code> and <code>class_POSIXt</code> for date-times.
+</p>
+</li>
+<li> <p><code>class_formula</code> for formulas.
+</p>
+</li></ul>
+
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>class_factor
+
+class_Date
+
+class_POSIXct
+
+class_POSIXlt
+
+class_POSIXt
+
+class_data.frame
+
+class_formula
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>S7</em> version 0.2.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

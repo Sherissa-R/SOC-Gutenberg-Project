@@ -1,0 +1,151 @@
+<!DOCTYPE html><html><head><title>R: Get a filtered table of Gutenberg work metadata</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>gutenberg_works {gutenbergr}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Get a filtered table of Gutenberg work metadata</h2>
+
+<h3>Description</h3>
+
+<p>Get a table of Gutenberg work metadata that has been filtered by some common
+(settable) defaults, along with the option to add additional filters. This
+function is for convenience when working with common conditions when pulling
+a set of books to analyze. For more detailed filtering of the entire Project
+Gutenberg metadata, use the <a href="../../gutenbergr/help/gutenberg_metadata.html">gutenberg_metadata</a> and related datasets.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>gutenberg_works(
+  ...,
+  languages = "en",
+  only_text = TRUE,
+  rights = c("Public domain in the USA.", "None"),
+  distinct = TRUE,
+  all_languages = FALSE,
+  only_languages = TRUE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Additional filters, given as expressions using the variables in
+the <a href="../../gutenbergr/help/gutenberg_metadata.html">gutenberg_metadata</a> dataset (e.g. <code>author == "Austen,
+  Jane"</code>)</p>
+</td></tr>
+<tr><td><code id="languages">languages</code></td>
+<td>
+<p>Vector of languages to include</p>
+</td></tr>
+<tr><td><code id="only_text">only_text</code></td>
+<td>
+<p>Whether the works must have Gutenberg text attached. Works
+without text (e.g. audiobooks) cannot be downloaded with
+<code><a href="../../gutenbergr/help/gutenberg_download.html">gutenberg_download</a></code></p>
+</td></tr>
+<tr><td><code id="rights">rights</code></td>
+<td>
+<p>Values to allow in the <code>rights</code> field. By default allows
+public domain in the US or &quot;None&quot;, while excluding works under copyright.
+NULL allows any value of Rights</p>
+</td></tr>
+<tr><td><code id="distinct">distinct</code></td>
+<td>
+<p>Whether to return only one distinct combination of each title
+and gutenberg_author_id. If multiple occur (that fulfill the other
+conditions), it uses the one with the lowest ID</p>
+</td></tr>
+<tr><td><code id="all_languages">all_languages</code></td>
+<td>
+<p>Whether, if multiple languages are given, all of them
+need to be present in a work. For example, if <code>c("en", "fr")</code> are
+given, whether only <code>en/fr</code> as opposed to English or French works
+should be returned</p>
+</td></tr>
+<tr><td><code id="only_languages">only_languages</code></td>
+<td>
+<p>Whether to exclude works that have other languages
+besides the ones provided. For example, whether to include <code>en/fr</code>
+when English works are requested</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>By default, returns
+</p>
+
+<ul>
+<li><p>English-language works
+</p>
+</li>
+<li><p>That are in text format in Gutenberg (as opposed to audio)
+</p>
+</li>
+<li><p>Whose text is not under copyright
+</p>
+</li>
+<li><p>At most one distinct field for each title/author pair
+</p>
+</li></ul>
+
+
+
+<h3>Value</h3>
+
+<p>A tbl_df (see the tibble or dplyr packages) with one row for each
+work, in the same format as <a href="../../gutenbergr/help/gutenberg_metadata.html">gutenberg_metadata</a>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>
+
+library(dplyr)
+
+gutenberg_works()
+
+# filter conditions
+gutenberg_works(author == "Shakespeare, William")
+
+# language specifications
+
+gutenberg_works(languages = "es") |&gt;
+  count(language, sort = TRUE)
+
+gutenberg_works(languages = c("en", "es")) |&gt;
+  count(language, sort = TRUE)
+
+gutenberg_works(languages = c("en", "es"), all_languages = TRUE) |&gt;
+  count(language, sort = TRUE)
+
+gutenberg_works(languages = c("en", "es"), only_languages = FALSE) |&gt;
+  count(language, sort = TRUE)
+
+
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>gutenbergr</em> version 0.3.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

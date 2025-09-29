@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><title>R: Get/set multiple properties</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script type="text/javascript">
+const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>props {S7}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Get/set multiple properties</h2>
+
+<h3>Description</h3>
+
+
+<ul>
+<li> <p><code>props(x)</code> returns all properties.
+</p>
+</li>
+<li> <p><code>props(x) &lt;- list(name1 = val1, name2 = val2)</code> modifies an existing object
+by setting multiple properties simultaneously.
+</p>
+</li>
+<li> <p><code>set_props(x, name1 = val1, name2 = val2)</code> creates a copy of an existing
+object with new values for the specified properties.
+</p>
+</li></ul>
+
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>props(object, names = prop_names(object))
+
+props(object) &lt;- value
+
+set_props(object, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table>
+<tr><td><code id="object">object</code></td>
+<td>
+<p>An object from a S7 class</p>
+</td></tr>
+<tr><td><code id="names">names</code></td>
+<td>
+<p>A character vector of property names to retrieve. Default is all
+properties.</p>
+</td></tr>
+<tr><td><code id="value">value</code></td>
+<td>
+<p>A named list of values. The object is checked for validity
+only after all replacements are performed.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Name-value pairs given property to modify and new value.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A named list of property values.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>Horse &lt;- new_class("Horse", properties = list(
+  name = class_character,
+  colour = class_character,
+  height = class_numeric
+))
+lexington &lt;- Horse(colour = "bay", height = 15, name = "Lex")
+
+props(lexington)
+props(lexington) &lt;- list(height = 14, name = "Lexington")
+lexington
+</code></pre>
+
+<hr /><div style="text-align: center;">[Package <em>S7</em> version 0.2.0 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>
